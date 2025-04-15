@@ -12,17 +12,18 @@ Wise Wallet 프로젝트의 Header 컴포넌트는 상단 고정 UI로 다음 �
 
 Header는 전역 상태를 사용하지 않고, 지역 상태 + 커스텀 훅만으로 설계하였습니다.  
 구조적 책임 분리와 유지보수성을 고려한 설계를 목표로 합니다.
+추가적으로 동료들과의 대화에서 인사이트를 얻어 `날짜 상태`는 `URL 기반`으로 변경하여 관리하기로 결정했습니다.
 
 ---
 
 ## 2. 주요 설계 고민
 
-| 질문 | 고려한 내용 |
-|------|--------------|
-| **Header를 어떻게 나눌까?** | 역할별(로고 / 월 변경 / 탭 이동)로 분리 |
-| **날짜 상태 관리 위치는?** | 지역 상태로 충분, Context는 과함 |
-| **상태 모델링은?** | 문자열 'YYYY-MM'로 단일화하여 포맷 가공 및 비교를 쉽게 함 |
-| **월 변경 함수 위치는?** | 로직을 캡슐화한 커스텀 훅으로 분리 (예: useCurrentYearMonth) |
+| 질문                          | 고려한 내용                              |
+|-------------------------------|------------------------------------------|
+| **Header를 어떻게 나눌까?**    | 역할별(로고 / 월 변경 / 탭 이동)로 분리   |
+| **날짜 상태 관리 위치는?**     | 지역 상태 대신 URL 경로 기반으로 관리     |
+| **상태 모델링은?**            | URL 파라미터(`YYYY/MM`)로 명시적으로 표현 |
+| **월 변경 함수 위치는?**       | React Router와 연계하여 URL을 변경하는 방식 |
 | **탭 이동은 상태로 관리할까?** | React Router 기반 경로만으로 구분 가능함 |
 
 ---
@@ -38,57 +39,57 @@ Header
 
 ---
 
-## 4. 날짜 상태 관리
+## 4. 날짜 상태 관리 (최종 설계: URL 기반)
 
-### ✅ useCurrentYearMonth 훅
+초기 설계에서는 날짜 상태를 지역 상태와 커스텀 훅(`useCurrentYearMonth`)을 사용하여 관리할 생각이었습니다. 이는 월 이동 로직과 상태 전이를 깔끔하게 캡슐화하기 위한 방식이었습니다.
 
-```js
-export function useCurrentYearMonth(initialYm = '2024-08') {
-  const [currentYm, setCurrentYm] = useState(initialYm);
+하지만 동료들과의 논의에서 날짜 상태가 본질적으로는 **라우팅 및 데이터 fetch의 중요한 기준이므로, 이를 URL 경로에 직접 표현하는 방식도 있다**는 인사이트를 얻었고
+
+이에 따라 최종적으로는 날짜 상태를 React Router의 URL 파라미터를 통해 관리하기로 변경했습니다. 
+
+#### URL 형태
+
+```
+/2024/08
+```
+#### 상태 가져오기 예시
+
+```jsx
+import { useParams } from 'react-router-dom';
+
+function MonthNavigator() {
+  const { year, month } = useParams();
 
   const goToNextMonth = () => {
-    const [year, month] = currentYm.split('-').map(Number);
-    const nextMonth = month === 12 ? 1 : month + 1;
-    const nextYear = month === 12 ? year + 1 : year;
-    setCurrentYm(`${nextYear}-${String(nextMonth).padStart(2, '0')}`);
+  // 다음 달의 url로 이동하는 로직
   };
 
   const goToPrevMonth = () => {
-    const [year, month] = currentYm.split('-').map(Number);
-    const prevMonth = month === 1 ? 12 : month - 1;
-    const prevYear = month === 1 ? year - 1 : year;
-    setCurrentYm(`${prevYear}-${String(prevMonth).padStart(2, '0')}`);
+  // 이전 달의 url로 이동하는 로직
   };
 
-  return { currentYm, goToNextMonth, goToPrevMonth };
+  return (
+    <div>
+      <button onClick={goToPrevMonth}>이전 달</button>
+      <span>{year}년 {month}월</span>
+      <button onClick={goToNextMonth}>다음 달</button>
+    </div>
+  );
 }
 ```
 
-- 전역 상태 불필요
-- 상태 전이와 포맷 변경은 모두 훅 내부에서 처리
+이 방식의 장점은 다음과 같습니다:
+
+- **상태와 라우팅의 통합성**: URL에서 현재의 상태를 직관적으로 표현 가능
+- **상태 복구 및 공유 용이**: 새로고침이나 링크 공유 시 상태가 유지되어 UX 향상
+- **코드 간소화**: 추가적인 지역 상태나 커스텀 훅이 불필요해져 관리 로직이 간결해짐
+
+>따라서 날짜 상태는 더 이상 별도의 지역 상태나 Context API를 사용하지 않고, 오직 URL 파라미터로만 관리하는 방식으로 설계 방향을 최종 확정했습니다.
+이에 따라 스와이핑 기능도 현재날짜 상태를 useState로 관리하지 않고 URL 파리미터를 통해 이동시키는 로직으로 변경하였습니다.
 
 ---
 
-## 5. 스와이핑 기능 설계
-
-- `MonthNavigator` 내부에서만 작동
-- `useSwipe` 훅 사용, 액션을 직접 props로 전달
-
-```js
-function MonthNavigator() {
-  const { currentYm, goToNextMonth, goToPrevMonth } = useCurrentYearMonth();
-  const { swipeHandlers } = useSwipe({
-    onSwipeLeft: goToNextMonth,
-    onSwipeRight: goToPrevMonth,
-  });
-
-  return <div {...swipeHandlers}>...</div>;
-}
-```
-
----
-
-## 6. 탭 이동 설계
+## 5. 탭 이동 설계
 
 - React Router 기반 URL 경로 사용
 - 상태 없이 현재 탭 파악 가능
@@ -105,5 +106,7 @@ const isCalendarView = location.pathname.includes('calendar');
 
 - Header는 기능 기준으로 세 부분으로 분할
 - 날짜 상태는 **Context 없이**, **지역 상태 + 커스텀 훅**으로만 처리
-- 월 이동 로직은 커스텀 훅 내부에서 처리되어 응집도 높음
+- 월 이동 로직 및 상태 전이가 URL 파라미터와 React Router를 통해 관리됨
 - 스와이프와 탭 이동도 각각 독립적으로 설계됨
+
+
