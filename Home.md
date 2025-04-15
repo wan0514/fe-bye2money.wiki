@@ -14,7 +14,8 @@
 - [입력폼 컴포넌트 설계](Component-Form)
 - [모달 설계](Component-Modal)
 - [내역 리스트 설계](Component-RecordList)
-- [상태 흐름 및 데이터 구조](State-Flow)
+- [상태 흐름](State-Flow)
+- [데이터 구조](Data-Structure)
 
 ## 주요 문제와 해결
 
