@@ -79,24 +79,24 @@
 
 ## 최종 데이터 구조
 
-\`\`\`json
+```json
 {
   "year": "2024",
   "month": "08",
   "records": [
     {
       "id": "string",
-      "category": "string",           // ex: "문화/여가", "교통"
+      "category": "string", 
       "description": "string",
       "paymentMethod": "string | null",
-      "amount": number,               // 양수(수입), 음수(지출)
-      "type": "income" | "expense",   // 명시적으로 구분
+      "amount": "number",
+      "type": "income | expense",
       "timestamp": "2024-08-14T12:34:56Z"
     },
     ...
   ]
 }
-\`\`\`
+```
 
 - 단일 구조로 **모든 뷰에서 일관되게 사용**
 - `groupByDate`, `calculateStats`, `getCalendarMap` 등의 유틸 함수로 다양한 형태로 가공 가능
