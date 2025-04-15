@@ -1,4 +1,4 @@
-# 🧱 Header 컴포넌트 설계 — 고민 및 결정 (Context 없이)
+# Header 컴포넌트 설계 — 고민 및 결정
 
 Wise Wallet 프로젝트의 Header 컴포넌트는 상단 고정 UI로 다음 기능을 담당합니다:
 
@@ -8,14 +8,14 @@ Wise Wallet 프로젝트의 Header 컴포넌트는 상단 고정 UI로 다음 �
 
 ---
 
-## ✅ 1. 설계 목적
+## 1. 설계 목적
 
 Header는 전역 상태를 사용하지 않고, 지역 상태 + 커스텀 훅만으로 설계하였습니다.  
 구조적 책임 분리와 유지보수성을 고려한 설계를 목표로 합니다.
 
 ---
 
-## 🤔 2. 주요 설계 고민
+## 2. 주요 설계 고민
 
 | 질문 | 고려한 내용 |
 |------|--------------|
@@ -27,7 +27,7 @@ Header는 전역 상태를 사용하지 않고, 지역 상태 + 커스텀 훅만
 
 ---
 
-## 🧩 3. Header 컴포넌트 구조
+## 3. Header 컴포넌트 구조
 
 ```
 Header
@@ -38,7 +38,7 @@ Header
 
 ---
 
-## 🧠 4. 날짜 상태 관리 (Context 없이)
+## 4. 날짜 상태 관리
 
 ### ✅ useCurrentYearMonth 훅
 
@@ -69,7 +69,7 @@ export function useCurrentYearMonth(initialYm = '2024-08') {
 
 ---
 
-## 📱 5. 스와이핑 기능 설계
+## 5. 스와이핑 기능 설계
 
 - `MonthNavigator` 내부에서만 작동
 - `useSwipe` 훅 사용, 액션을 직접 props로 전달
@@ -88,7 +88,7 @@ function MonthNavigator() {
 
 ---
 
-## 🔀 6. 탭 이동 설계
+## 6. 탭 이동 설계
 
 - React Router 기반 URL 경로 사용
 - 상태 없이 현재 탭 파악 가능
@@ -101,7 +101,7 @@ const isCalendarView = location.pathname.includes('calendar');
 
 ---
 
-## ✅ 요약
+## 요약
 
 - Header는 기능 기준으로 세 부분으로 분할
 - 날짜 상태는 **Context 없이**, **지역 상태 + 커스텀 훅**으로만 처리
