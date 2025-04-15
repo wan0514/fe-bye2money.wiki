@@ -16,6 +16,8 @@
 - [내역 리스트 설계](Component-RecordList)
 - [상태 흐름](State-Flow)
 - [데이터 구조](Data-Structure)
+- [폴더 구조](Folder-Structure)
+
 
 ## 주요 문제와 해결
 
