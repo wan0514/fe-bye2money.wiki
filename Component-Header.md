@@ -105,7 +105,7 @@ const isCalendarView = location.pathname.includes('calendar');
 ## 요약
 
 - Header는 기능 기준으로 세 부분으로 분할
-- 날짜 상태는 **Context 없이**, **지역 상태 + 커스텀 훅**으로만 처리
+- 날짜 상태는 **URL 파라미터를 활용**
 - 월 이동 로직 및 상태 전이가 URL 파라미터와 React Router를 통해 관리됨
 - 스와이프와 탭 이동도 각각 독립적으로 설계됨
 
