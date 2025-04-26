@@ -5,10 +5,25 @@
 날짜(year/month) 파라미터를 변경할 때마다 `Outlet`이 깜빡이는 현상이 발생했습니다.  
 React DevTools로 확인해본 결과, 날짜가 변경될 때마다 `Outlet`이 **언마운트 → 마운트**를 반복하고 있었고, 이 과정에서 불필요한 리렌더링이 일어나고 있다는 것을 발견했습니다.
 
-공식 문서를 다시 확인해보니, 기존 구조에서는 `loading`일 경우 `<div>loading...</div>`를, 완료되면 `<Outlet />`을 반환하고 있었는데,  
-이 방식은 `loading` 상태가 true로 바뀔 때 **기존 Outlet을 재사용하지 않고** 컴포넌트 자체를 언마운트시키는 문제가 있었습니다.
+공식 문서를 확인해보니 문제를 더 정확히 인지할 수 있었습니다.
+상태에 따라 조건부로 반환하고 있었고, Counter 컴포넌트는 아래 조건부로 인해 unmount -> mouont를 반복합니다.
 
-저는 원래 Outlet은 고정된 채로 Props만 변경되기를 기대했지만, 실제로는 구조적으로 계속 mount/unmount가 발생하고 있었습니다.
+```jsx
+ return (
+    <div>
+      {isPaused ? (
+        <p>See you later!</p>
+      ) : (
+        <Counter />
+      )}
+```
+<img width="830" alt="스크린샷 2025-04-27 오전 12 24 32" src="https://github.com/user-attachments/assets/0f550cd2-9cf0-4f6a-83e7-fa9c6a504ecc" />
+
+
+제 구조에서도 `loading`일 경우 `<div>loading...</div>`를, 완료되면 `<Outlet />`을 반환하고 있었는데,  
+이 방식은 `loading` 상태가 true로 바뀔 때 **기존 Outlet을 재사용하지 않고** 컴포넌트 자체를 언마운트시키는 문제가 있었고 공식문서 예시와 동일했습니다.
+
+Outlet은 고정된 채로 Props만 변경되기를 기대했지만, 실제로는 구조적으로 계속 mount/unmount가 발생하고 있었습니다.
 
 ### 기존 문제 코드
 
