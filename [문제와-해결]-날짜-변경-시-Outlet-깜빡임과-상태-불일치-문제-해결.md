@@ -24,6 +24,7 @@ React DevTools로 확인해본 결과, 날짜가 변경될 때마다 `Outlet`이
 이 방식은 `loading` 상태가 true로 바뀔 때 **기존 Outlet을 재사용하지 않고** 컴포넌트 자체를 언마운트시키는 문제가 있었고 공식문서 예시와 동일했습니다.
 
 Outlet은 고정된 채로 Props만 변경되기를 기대했지만, 실제로는 구조적으로 계속 mount/unmount가 발생하고 있었습니다.
+게다가 Outlet이 HomePage일 경우, record 상태변화로 리랜더링이 일어날 필요 없는 Form이 unmount와 mount를 반복하고 있었습니다.
 
 ### 기존 문제 코드
 
@@ -95,6 +96,7 @@ export default function RecordList({
 ## 최종 결과
 
 - 날짜 변경 시 깜빡임 현상 제거
+- Form은 기존 컴포넌트를 재사용함.(unmount -> mouont 반복 x)
 - fetch 실패 시 stale 데이터 초기화
 - 에러 및 빈 데이터에 대한 사용자 안내 메시지 제공
 - `useFetchRecordsByDate` 훅에 `refetch` 기능 추가하여 재요청 가능
