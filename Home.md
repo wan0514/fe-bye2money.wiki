@@ -29,7 +29,15 @@
 
 
 ## 주요 문제와 해결
-- 작성예정
+
+- [InputText 스냅샷 버그](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-InputText-%EC%8A%A4%EB%83%89%EC%83%B7-%EB%B2%84%EA%B7%B8)  
+- [날짜 변경 시 Outlet 깜빡임과 상태 불일치 문제 해결](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%EB%82%A0%EC%A7%9C-%EB%B3%80%EA%B2%BD-%EC%8B%9C-Outlet-%EA%B9%9C%EB%B9%A1%EC%9E%84%EA%B3%BC-%EC%83%81%ED%83%9C-%EB%B6%88%EC%9D%BC%EC%B9%98-%EB%AC%B8%EC%A0%9C-%ED%95%B4%EA%B2%B0)  
+- [너무 많은 책임을 갖고 있던 handleSubmit 어떻게 개선할까?](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%EB%84%88%EB%AC%B4-%EB%A7%8E%EC%9D%80-%EC%B1%85%EC%9E%84%EC%9D%84-%EA%B0%96%EA%B3%A0-%EC%9E%88%EB%8D%98-handleSubmit-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%A6%AC%ED%8C%A9%ED%86%A0%EB%A7%81-%ED%95%A0%EA%B9%8C%3F)  
+- [수정하려던 아이템을 삭제할 경우, 입력 폼에 수정 중이던 데이터가 남아있던 문제](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%EC%88%98%EC%A0%95%ED%95%98%EB%A0%A4%EB%8D%98-%EC%95%84%EC%9D%B4%ED%85%9C%EC%9D%84-%EC%82%AD%EC%A0%9C%ED%95%A0-%EA%B2%BD%EC%9A%B0,-%EC%9E%85%EB%A0%A5-%ED%8F%BC(formData)%EC%97%90-%EC%88%98%EC%A0%95-%EC%A4%91%EC%9D%B4%EB%8D%98-%EC%83%81%ED%83%9C%EA%B0%80-%EB%82%A8%EC%95%84%EC%9E%88%EB%8D%98-%EB%AC%B8%EC%A0%9C)  
+- [어떻게 내역이 수정중일 때 hover, selected 상태를 유지할 수 있을까?](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%EC%96%B4%EB%96%BB%EA%B2%8C-%EB%82%B4%EC%97%AD%EC%9D%B4-%EC%88%98%EC%A0%95%EC%A4%91%EC%9D%BC-%EB%95%8C-hover,selected-%EC%83%81%ED%83%9C%EB%A5%BC-%EC%9C%A0%EC%A7%80%ED%95%98%EA%B2%8C-%ED%95%A0-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C%3F)  
+- [입력폼 상태 설계 변경 과정](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%EC%9E%85%EB%A0%A5%ED%8F%BC-%EC%83%81%ED%83%9C-%EC%84%A4%EA%B3%84-%EB%B3%80%EA%B2%BD-%EA%B3%BC%EC%A0%95)  
+- [현재 월이 아님에도 생성한 내역이 추가되는 문제](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80-%ED%95%B4%EA%B2%B0%5D-%ED%98%84%EC%9E%AC-%EC%9B%94%EC%9D%B4-%EC%95%84%EB%8B%98%EC%97%90%EB%8F%84-%EC%83%9D%EC%84%B1%ED%95%9C-%EB%82%B4%EC%97%AD%EC%9D%B4-%EC%B6%94%EA%B0%80%EB%90%98%EB%8A%94-%EB%AC%B8%EC%A0%9C)  
+- [어떻게 수정 시 기존 값과 달라졌을 때만 제출 버튼을 활성화 시킬 수 있을까?](https://github.com/wan0514/fe-bye2money/wiki/%5B%EB%AC%B8%EC%A0%9C%EC%99%80%ED%95%B4%EA%B2%B0%5D-%EC%96%B4%EB%96%B4-%EC%88%98%EC%A0%95-%EC%8B%9C-%EA%B8%B0%EC%A1%B4-%EA%B0%92%EA%B3%BC-%EB%8B%AC%EB%9D%BC%EC%A1%8C%EC%9D%84-%EB%95%8C%EB%A7%8C-%EC%A0%9C%EC%B6%9C-%EB%B2%84%ED%8A%BC%EC%9D%84-%ED%99%9C%EC%84%B1%ED%99%94-%EC%8B%9C%ED%82%AC-%EC%88%98-%EC%9E%88%EC%9D%84%EA%B9%8C%3F)  
 
 ## 기술 스택 및 도구
 
